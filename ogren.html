@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDi Akademi | TDi Dilini Öğren</title>
+    <style>
+        :root {
+            --py-blue-dark: #1e2933;
+            --py-blue: #2b5b84;
+            --py-blue-light: #3776ab;
+            --py-yellow: #ffd343;
+            --bg-light: #f4f6f9;
+            --text-dark: #222222;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--py-blue-dark);
+            color: #ffffff;
+            padding: 18px 25px;
+            border-bottom: 4px solid var(--py-yellow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand span.badge {
+            background-color: var(--py-yellow);
+            color: var(--py-blue-dark);
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+        .nav-links a {
+            color: #d0e3f2;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .nav-links a:hover {
+            color: var(--py-yellow);
+        }
+        .container {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 25px;
+        }
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .lesson-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-left: 5px solid var(--py-blue-light);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        .lesson-card h2 {
+            color: var(--py-blue-dark);
+            font-size: 21px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step-num {
+            background: var(--py-blue-light);
+            color: #ffffff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .lesson-card p {
+            color: #444444;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        pre {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 14px;
+            border-radius: 6px;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-bottom: 10px;
+        }
+        .try-btn {
+            background-color: var(--py-blue);
+            color: #ffffff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .try-btn:hover {
+            background-color: var(--py-blue-light);
+        }
+        /* Canlı Simülatör Paneli */
+        .playground {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 8px;
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border: 1px solid #333;
+        }
+        .playground h3 {
+            color: var(--py-yellow);
+            margin-bottom: 6px;
+            font-size: 18px;
+        }
+        .playground p.desc {
+            font-size: 13px;
+            color: #99aabb;
+            margin-bottom: 12px;
+        }
+        textarea {
+            width: 100%;
+            height: 210px;
+            background-color: #141414;
+            color: #9cdcfe;
+            border: 1px solid #3c3c3c;
+            border-radius: 6px;
+            padding: 12px;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--py-yellow);
+        }
+        .output-box {
+            background-color: #141414;
+            border: 1px solid #3c3c3c;
+            border-radius: 6px;
+            padding: 14px;
+            min-height: 180px;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+        }
+        .out-title {
+            color: #4ec9b0;
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .out-text {
+            color: #d4d4d4;
+            margin-bottom: 8px;
+            white-space: pre-wrap;
+        }
+        .out-sys {
+            color: #dcdcaa;
+            font-style: italic;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .out-err {
+            color: #f44747;
+            font-size: 13px;
+            margin-top: 8px;
+            border-top: 1px solid #333;
+            padding-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <span class="badge">TDi Akademi</span>
+            <h1>TDi Dilini Adım Adım Öğren</h1>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">← Ana Sayfa & İndir</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sol Taraf: Dersler -->
+        <div class="lessons">
+            <div class="lesson-card">
+                <h2><span class="step-num">1</span> Blok Mantığı Nedir?</h2>
+                <p>TDi dilinde her içerik türü bir <strong>açılış etiketi</strong> (<code>|tdi tür|</code>) ile başlar ve bir <strong>kapanış etiketi</strong> (<code>|'tdi tür|</code>) ile biter. Kapanış etiketindeki tek tırnak (<code>'</code>) bloğun sona erdiğini gösterir.</p>
+                <pre>|tdi title|
+Bu Bir Başlıktır
+|'tdi title|</pre>
+                <button class="try-btn" onclick="loadExample(1)">▶ Simülatörde Dene</button>
+            </div>
+
+            <div class="lesson-card">
+                <h2><span class="step-num">2</span> Başlık ve Metin Blokları</h2>
+                <p>Belgenizi düzenlemek için <code>title</code> (başlık) ve <code>text</code> (metin) bloklarını art arda kullanabilirsiniz. TDiparser başlıkları büyük ve turkuaz renkte, metinleri ise okunaklı gövde metni olarak işler.</p>
+                <pre>|tdi title|
+Proje Notlarım
+|'tdi title|
+
+|tdi text|
+TDi dili ile verilerimi çok düzenli tutabiliyorum.
+Hem okuması kolay hem de hata yakalama özelliği var!
+|'tdi text|</pre>
+                <button class="try-btn" onclick="loadExample(2)">▶ Simülatörde Dene</button>
+            </div>
+
+            <div class="lesson-card">
+                <h2><span class="step-num">3</span> Sistem ve Yapılandırma Satırları</h2>
+                <p>Dosyanızın en üstünde dil ayarı, paket tanımları veya <code>-&gt;</code> komutları kullanabilirsiniz. TDiparser bunları içerikle karıştırmaz ve sistem bilgisi olarak ayırır.</p>
+                <pre>|tdiLanguage is 'tr'|
+&lt;usepacketsTDiİ&gt;
+-> Sürüm: 2.0
+
+|tdi text|
+Sistem ayarları başarıyla yüklendi.
+|'tdi text|</pre>
+                <button class="try-btn" onclick="loadExample(3)">▶ Simülatörde Dene</button>
+            </div>
+
+            <div class="lesson-card">
+                <h2><span class="step-num">4</span> Hata Kurtarma (Error Recovery)</h2>
+                <p>Bir bloğu kapatmayı unutursanız endişelenmeyin! TDiparser v2.0 verinizi silmez; bloğu otomatik kurtarır ve hangi satırda kapanış etiketi eksik olduğunu size bildirir.</p>
+                <pre>|tdi title|
+Kapanışı Unutulmuş Başlık
+
+|tdi text|
+Bu metin yine de kurtarılır!
+|'tdi text|</pre>
+                <button class="try-btn" onclick="loadExample(4)">▶ Hata Senaryosunu Test Et</button>
+            </div>
+        </div>
+
+        <!-- Sağ Taraf: Canlı Simülatör -->
+        <div class="playground">
+            <h3>⚡ Canlı TDi Parser Simülatörü</h3>
+            <p class="desc">Aşağıdaki alana TDi kodu yazın; TDiparser v2.0 motorunun çıktısını anında görün:</p>
+            <textarea id="tdiInput" oninput="runLiveParser()">|tdiLanguage is 'tr'|
+
+|tdi title|
+Hoş Geldin!
+|'tdi title|
+
+|tdi text|
+Sol taraftaki derslerden örnekleri yükleyebilir veya buraya kendi .tdi kodunu yazabilirsin.
+|'tdi text|</textarea>
+            <div class="output-box" id="tdiOutput"></div>
+        </div>
+    </div>
+
+    <script>
+        const examples = {
+            1: `|tdi title|\nBu Bir Başlıktır\n|'tdi title|`,
+            2: `|tdi title|\nProje Notlarım\n|'tdi title|\n\n|tdi text|\nTDi dili ile verilerimi çok düzenli tutabiliyorum.\nHem okuması kolay hem de hata yakalama özelliği var!\n|'tdi text|`,
+            3: `|tdiLanguage is 'tr'|\n<usepacketsTDiİ>\n-> Sürüm: 2.0\n\n|tdi text|\nSistem ayarları başarıyla yüklendi.\n|'tdi text|`,
+            4: `|tdi title|\nKapanışı Unutulmuş Başlık\n\n|tdi text|\nBu metin yine de kurtarılır!\n|'tdi text|`
+        };
+
+        function loadExample(num) {
+            document.getElementById('tdiInput').value = examples[num];
+            runLiveParser();
+        }
+
+        function runLiveParser() {
+            const raw = document.getElementById('tdiInput').value;
+            const lines = raw.split(/\r?\n/);
+            const outputEl = document.getElementById('tdiOutput');
+            
+            let html = '';
+            let errors = [];
+            let activeBlock = null;
+            let blockStart = 0;
+            let buffer = [];
+
+            lines.forEach((line, index) => {
+                const lineNo = index + 1;
+                const stripped = line.trim();
+                if (!stripped) {
+                    if (activeBlock) buffer.push('');
+                    return;
+                }
+
+                if (stripped.startsWith("|'")) {
+                    let tag = stripped.slice(2).replace(/\|+$/, '').trim().toLowerCase();
+                    if (tag.startsWith('tdi ')) tag = tag.slice(4).trim();
+
+                    if (activeBlock && tag === activeBlock) {
+                        const content = buffer.join('\n').trim();
+                        if (content) {
+                            if (activeBlock === 'title') {
+                                html += `<div class="out-title">${escapeHtml(content)}</div>`;
+                            } else {
+                                html += `<div class="out-text">${escapeHtml(content)}</div>`;
+                            }
+                        }
+                        activeBlock = null;
+                        buffer = [];
+                    } else {
+                        errors.push(`Satır ${lineNo}: Eşleşmeyen kapanış etiketi ('${escapeHtml(stripped)}').`);
+                    }
+                    return;
+                }
+
+                if (stripped.startsWith('|') && !stripped.startsWith("|'")) {
+                    if (stripped.toLowerCase().includes('language')) {
+                        html += `<div class="out-sys">⚙ ${escapeHtml(stripped)}</div>`;
+                        return;
+                    }
+                    if (activeBlock) {
+                        errors.push(`Satır ${blockStart}: '${activeBlock}' bloğu kapatılmadan yeni blok açıldı.`);
+                        const content = buffer.join('\n').trim();
+                        if (content) html += `<div class="${activeBlock === 'title' ? 'out-title' : 'out-text'}">${escapeHtml(content)}</div>`;
+                        buffer = [];
+                    }
+                    let tag = stripped.replace(/^\|+|\|+$/g, '').trim().toLowerCase();
+                    if (tag.startsWith('tdi ')) tag = tag.slice(4).trim();
+                    activeBlock = tag.includes('title') ? 'title' : 'text';
+                    blockStart = lineNo;
+                    return;
+                }
+
+                if (activeBlock) {
+                    buffer.push(line);
+                } else {
+                    if (stripped.startsWith('->') || stripped.startsWith('<')) {
+                        const clean = stripped.startsWith('->') ? stripped.slice(2).trim() : stripped;
+                        html += `<div class="out-sys">⚙ ${escapeHtml(clean)}</div>`;
+                    } else {
+                        html += `<div class="out-text">${escapeHtml(stripped)}</div>`;
+                    }
+                }
+            });
+
+            if (activeBlock) {
+                errors.push(`Satır ${blockStart}: '${activeBlock}' bloğunun kapanış etiketi unutulmuş (Kurtarıldı).`);
+                const content = buffer.join('\n').trim();
+                if (content) html += `<div class="${activeBlock === 'title' ? 'out-title' : 'out-text'}">${escapeHtml(content)}</div>`;
+            }
+
+            if (errors.length > 0) {
+                html += `<div class="out-err"><strong>--- SÖZDİZİMİ UYARILARI ---</strong><br>• ${errors.join('<br>• ')}</div>`;
+            }
+
+            outputEl.innerHTML = html || '<div class="out-sys">Çıktı görmek için yukarıya kod yazın...</div>';
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        runLiveParser();
+    </script>
+
+</body>
+</html>
