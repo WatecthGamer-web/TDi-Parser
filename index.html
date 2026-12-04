@@ -1,0 +1,380 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDiİ Resmi Sitesi | TDi Dil ve Parser Merkezi</title>
+    <style>
+        :root {
+            --py-blue-dark: #1e2933;
+            --py-blue: #2b5b84;
+            --py-blue-light: #3776ab;
+            --py-yellow: #ffd343;
+            --py-yellow-hover: #f5c31e;
+            --bg-light: #f9f9f9;
+            --text-dark: #222222;
+            --text-muted: #555555;
+            --border-color: #dddddd;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        /* Üst Mini Bar */
+        .top-bar {
+            background-color: var(--py-blue-dark);
+            color: #99aabb;
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            border-bottom: 1px solid #131a20;
+        }
+        .top-bar a {
+            color: #cccccc;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-right: 1px solid #131a20;
+            transition: background 0.2s, color 0.2s;
+        }
+        .top-bar a:first-child {
+            border-left: 1px solid #131a20;
+            border-top: 3px solid var(--py-yellow);
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .top-bar a:hover {
+            background-color: #131a20;
+            color: #ffffff;
+        }
+        /* Ana Header & Navigasyon */
+        header {
+            background: linear-gradient(180deg, var(--py-blue-light) 0%, var(--py-blue) 100%);
+            color: #ffffff;
+            padding: 25px 20px 0 20px;
+        }
+        .header-inner {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+        .brand-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+        .logo-badge {
+            background-color: var(--py-yellow);
+            color: var(--py-blue-dark);
+            font-weight: 900;
+            font-size: 22px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+        .logo-text h1 {
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+        .logo-text span {
+            font-size: 13px;
+            color: #d0e3f2;
+        }
+        /* Ana Menü Çubuğu */
+        nav {
+            background-color: var(--py-blue-light);
+            border-radius: 6px 6px 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            border: 1px solid #488ac2;
+            border-bottom: none;
+        }
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 22px;
+            font-weight: 600;
+            font-size: 15px;
+            border-right: 1px solid #2b5b84;
+            transition: background 0.2s;
+        }
+        nav a:hover, nav a.active {
+            background-color: var(--py-blue-dark);
+        }
+        /* Hero Alanı (Kod + Tanıtım) */
+        .hero {
+            background-color: #1e2933;
+            color: #ffffff;
+            padding: 40px 20px;
+            border-bottom: 4px solid var(--py-yellow);
+        }
+        .hero-inner {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 30px;
+            align-items: center;
+        }
+        @media (max-width: 800px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+        .code-window {
+            background-color: #131a20;
+            border-radius: 8px;
+            border: 1px solid #334455;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        .code-header {
+            background-color: #253340;
+            padding: 8px 14px;
+            font-size: 12px;
+            color: #99aabb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .dots span {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        .dot-r { background: #ff5f56; }
+        .dot-y { background: #ffbd2e; }
+        .dot-g { background: #27c93f; }
+        pre {
+            padding: 18px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #e2e8f0;
+            overflow-x: auto;
+        }
+        .tok-sys { color: #ffd343; }
+        .tok-tag { color: #4ec9b0; font-weight: bold; }
+        .tok-str { color: #9cdcfe; }
+        .hero-info h2 {
+            color: var(--py-yellow);
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        .hero-info p {
+            color: #d0e3f2;
+            font-size: 16px;
+            margin-bottom: 22px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background-color: var(--py-yellow);
+            color: var(--py-blue-dark);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: background 0.2s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background-color: var(--py-yellow-hover);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid #488ac2;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(72, 138, 194, 0.2);
+        }
+        /* İçerik Grid (Python.org 4'lü Kutu Yapısı) */
+        .main-content {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .widget {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--py-blue-light);
+            border-radius: 4px;
+            padding: 22px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .widget.yellow-top {
+            border-top-color: var(--py-yellow);
+        }
+        .widget h3 {
+            font-size: 19px;
+            color: var(--py-blue-dark);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eeeeee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .widget p, .widget li {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .widget ul {
+            padding-left: 18px;
+        }
+        .badge {
+            background-color: #eef5fa;
+            color: var(--py-blue);
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        footer {
+            background-color: var(--py-blue);
+            color: #d0e3f2;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 50px;
+            font-size: 14px;
+            border-top: 4px solid var(--py-blue-dark);
+        }
+        footer a {
+            color: var(--py-yellow);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a href="index.html">TDiİ Ana Sayfa</a>
+        <a href="ogren.html">TDi Akademi (Öğren)</a>
+        <a href="https://github.com/WatecthGamer-web/TDi-Parser" target="_blank">GitHub Deposu</a>
+    </div>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand-row">
+                <a href="index.html" class="logo">
+                    <div class="logo-badge">TDi</div>
+                    <div class="logo-text">
+                        <h1>TDiİ & TDiparser</h1>
+                        <span>Text & Data Interface • Blok Tabanlı Veri Dili</span>
+                    </div>
+                </a>
+                <a href="TDiparser.exe" class="btn-primary" download>⬇ TDiparser.exe İndir (v2.0)</a>
+            </div>
+            <nav>
+                <a href="index.html" class="active">Genel Bakış</a>
+                <a href="#kurulum">Kurulum Adımları</a>
+                <a href="#gerekliler">Sistem Gereksinimleri</a>
+                <a href="ogren.html">TDi Dili Rehberi →</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+                    <span>ornek_belge.tdi</span>
+                </div>
+                <pre><span class="tok-sys">|tdiLanguage is 'tr'|</span>
+<span class="tok-sys">&lt;usepacketsTDiİ&gt;</span>
+
+<span class="tok-tag">|tdi title|</span>
+Merhaba TDi Dünyası!
+<span class="tok-tag">|'tdi title|</span>
+
+<span class="tok-tag">|tdi text|</span>
+TDi; insanların rahatça okuyabileceği,
+makinelerin ise hızlıca ayrıştırabileceği
+modern bir veri dilidir.
+<span class="tok-tag">|'tdi text|</span></pre>
+            </div>
+            <div class="hero-info">
+                <h2>TDi Nedir?</h2>
+                <p>TDi; insanların rahatça okuyabileceği, makinelerin ise blok tabanlı (<code>|tdi ...|</code>) hızlıca ayrıştırabileceği modern bir veri dilidir. TDiparser ise <code>.tdi</code> belgelerini anlık tarayan, hata yakalayan ve canlı önizleme (Hot-Reload) sunan hafif bir masaüstü ayrıştırıcısıdır.</p>
+                <div class="btn-group">
+                    <a href="TDiparser.exe" class="btn-primary" download>📥 Hemen İndir (Windows)</a>
+                    <a href="ogren.html" class="btn-secondary">📖 TDi Yazmayı Öğren</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="widget yellow-top" id="kurulum">
+            <h3>Kurulum Adımları <span class="badge">3 Adım</span></h3>
+            <ul>
+                <li><strong>1. İndirme:</strong> "TDiparser.exe İndir" butonuna tıklayın. Dosya tarayıcınızın <em>İndirilenler</em> klasörüne kaydedilecektir.</li>
+                <li><strong>2. Masaüstüne Taşı:</strong> İndirdiğiniz <code>TDiparser.exe</code> dosyasını sürükleyip Masaüstü'ne bırakın.</li>
+                <li><strong>3. Kullanım:</strong> Herhangi bir <code>.tdi</code> dosyasını <code>TDiparser.exe</code> üzerine sürükleyerek anında canlı önizleme yapın.</li>
+            </ul>
+            <p><strong>Kurulum Hazır!</strong> Zor sandın de mi :D? Artık parser hazır.</p>
+        </div>
+
+        <div class="widget" id="gerekliler">
+            <h3>Sistem Gereksinimleri <span class="badge">Windows</span></h3>
+            <ul>
+                <li><strong>İşletim Sistemi:</strong> Windows kurulu bir bilgisayar (Linux ve macOS sürümleri geliştirme aşamasındadır).</li>
+                <li><strong>Sürüm:</strong> Windows 10 (1709) veya üzeri bir Windows sürümü.</li>
+                <li><strong>Depolama:</strong> En az 1-2 GB boş alan (<code>TDiparser.exe</code> yaklaşık 10 MB yer kaplar).</li>
+            </ul>
+        </div>
+
+        <div class="widget">
+            <h3>Neden TDiparser v2.0? <span class="badge">Lexer + AST</span></h3>
+            <ul>
+                <li><strong>Gerçek Ayrıştırıcı Mimarisi:</strong> Lexer, Sözdizimi Analizi ve AST (Soyut Sözdizimi Ağacı) motoru ile çalışır.</li>
+                <li><strong>Hot-Reload (Canlı İzleme):</strong> <code>.tdi</code> dosyanızı kaydettiğiniz anda pencere içeriği otomatik güncellenir.</li>
+                <li><strong>Akıllı Hata Kurtarma:</strong> Kapanmamış blokları tespit eder, satır numarasıyla uyarır ve verinizi korur.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>TDiİ Resmi İndirme ve Geliştirici Merkezi • <a href="ogren.html">TDi Akademi ile Öğrenmeye Başla</a></p>
+    </footer>
+
+</body>
+</html>
